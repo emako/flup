@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>flup · Windows 安装与更新架构</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="icons">@@ICONS@@<symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.57.1.78-.25.78-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.7.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.27-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.73.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.15c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .8Z"/></symbol></defs></svg>
+<div id="content"></div>
+<template id="edition">
+<div id="shade"></div>
+<aside id="sidebar">
+  <nav aria-label="文档导航"></nav>
+  <a class="foot" target="_blank" rel="noopener" href="https://github.com/velopack/velopack/tree/8d2844f324a69bd848719ef465b1ae12c5060524"><i data-i="git"></i><div>Velopack 预览版<small>1.3.39-g8d2844f</small></div><i data-i="external"></i></a>
+</aside>
+<div id="shell">
+  <header id="top">
+    <button id="back" title="返回概览" aria-label="返回概览"><i data-i="back"></i></button>
+    <button id="menu" aria-label="切换章节导航" title="切换章节导航" aria-controls="sidebar"><i data-i="panel"></i></button>
+    <a href="#home" class="brand"><svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m1 21 15-8 15 8-15 8Z" fill="#135ccb"/><path d="m1 15 15-8 15 8-15 8Z" fill="#179bff"/><path d="M1 9 16 1l15 8-15 8Z" fill="#65d9ff"/></svg> flup 架构手册</a><span id="crumbName" hidden></span>
+    <button id="find"><i data-i="search"></i><span>搜索文档…</span><kbd>Ctrl K</kbd></button>
+    <label id="locale"><i data-i="language"></i><select id="lang" aria-label="切换语言">@@LANGS@@</select></label>
+    <button id="print" title="打印当前页面" aria-label="打印当前页面"><i data-i="print"></i></button>
+    <a class="github" href="https://github.com/velopack/velopack" target="_blank" rel="noopener" title="Velopack GitHub 仓库" aria-label="Velopack GitHub 仓库"><i data-i="github"></i></a>
+    <div id="progress"></div>
+  </header>
+  <main>
+    <section id="home">
+      <div class="hero">
+        @@ART@@
+        <div class="heroCopy">
+          <h1>Windows <span>安装与更新架构</span></h1>
+          <p>从 Velopack 到 flup，拆解打包、更新与 Fluent 安装界面。</p>
+          <div class="stats">
+            <a href="https://github.com/velopack/velopack/releases/tag/1.3.39-g8d2844f" target="_blank" rel="noopener"><i data-i="tag"></i>预览版 1.3.39-g8d2844f</a><a href="#xdialog"><i data-i="dialog"></i>xdialog 4.1.2</a><a href="#c7"><i data-i="check"></i>48 张实测帧</a>
+          </div>
+        </div>
+      </div>
+      <div class="flow box">
+        <header class="sectionHead"><h2><i data-i="route"></i>安装与更新流程</h2>
+          <div class="switch" id="modes"><button aria-pressed="true">Velopack</button><button aria-pressed="false">flup 方案</button></div>
+        </header>
+        <div id="steps"></div>
+        <div class="detail" aria-live="polite">
+          <div><div class="stepTitle"><b id="position"></b><strong id="stepName"></strong></div><p id="stepInfo"></p></div>
+          <a id="learn">查看详解<i data-i="arrow"></i></a>
+        </div>
+      </div>
+      <div class="sectionHead chapters"><h2>章节导览</h2><div class="view" aria-label="章节视图"><button aria-pressed="true" aria-label="网格视图" title="网格视图"><i data-i="grid"></i></button><button aria-pressed="false" aria-label="列表视图" title="列表视图"><i data-i="list"></i></button></div></div>
+      <div id="cards"></div>
+      @@NOTES@@
+    </section>
+    <section id="lab" hidden>
+      <div class="overline"><i data-i="flask"></i>FLUP / RECOVERY LAB</div>
+      <h1>故障恢复模拟</h1>
+      <p class="intro">在不同阶段中断更新，观察 Launcher 如何从两个状态槽选择版本。此处仅模拟状态选择，不会操作本机安装。</p>
+      <div class="box simulator">
+        <div class="sectionHead"><h2>中断时点</h2><button id="reset"><i data-i="reset"></i>重置</button></div>
+        <div class="range">
+          <button id="prevStep" aria-label="前一个阶段"><i data-i="left"></i></button>
+          <input type="range" min="0" max="6" step="1" value="3" id="fault" aria-label="中断时间">
+          <button id="nextStep" aria-label="后一个阶段"><i data-i="right"></i></button>
+        </div>
+        <div id="labStage"></div>
+        <div id="slots"></div>
+        <fieldset><legend>附加故障</legend>
+          <label><input type="checkbox" id="badA">旧版 A 损坏</label>
+          <label><input type="checkbox" id="badB">新版 B 损坏</label>
+          <label><input type="checkbox" id="badBoth">两份记录损坏</label>
+        </fieldset>
+        <div id="result" aria-live="polite"></div>
+      </div>
+      <div class="inlineLinks"><a href="#c5-s3">双槽恢复算法 →</a><a href="#c6-s6">测试证据与限制 →</a></div>
+    </section>
+    <div id="reader" hidden>
+      <div class="doc"><div id="docType" class="overline"></div>@@ARTICLES@@<div id="pager"></div></div>
+      <aside id="outline"><div>本页目录</div><div id="toc"></div></aside>
+    </div>
+  </main>
+</div>
+<dialog id="finder" aria-label="全文搜索">
+  <header><i data-i="search"></i><input id="query" type="search" placeholder="搜索标题、正文、代码或文件名…" autocomplete="off" aria-label="搜索内容"><button class="close" aria-label="关闭搜索">Esc</button></header>
+  <div id="matches"></div>
+  <footer>↑ ↓ 选择　 Enter 打开<span id="found"></span></footer>
+</dialog>
+<dialog id="zoom" aria-label="图示放大查看">
+  <header><button id="smaller">−</button><span id="scale"></span><button id="larger">＋</button><button class="close" aria-label="关闭放大图"><i data-i="x"></i></button></header>
+  <div id="canvas"></div>
+</dialog>
+<button id="toTop" title="回到顶部" aria-label="回到顶部" hidden><i data-i="up"></i></button>
+</template>
+<script type="application/json" id="frames">@@FRAMES@@</script>
+<script type="application/json" id="strings">@@STRINGS@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

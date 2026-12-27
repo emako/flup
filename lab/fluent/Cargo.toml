@@ -1,0 +1,11 @@
+[package]
+name = "flup-dialog-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+xdialog = { version = "=4.1.2", features = ["_test-hooks"] }
+image = { version = "=0.25.10", default-features = false, features = ["png"] }
+serde_json = "1"
+base64 = "0.22"

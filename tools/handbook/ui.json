@@ -1,0 +1,670 @@
+{
+  "架构概览": {
+    "en": "Overview",
+    "ja": "概要"
+  },
+  "打包与产物": {
+    "en": "Packaging",
+    "ja": "パッケージ作成"
+  },
+  "从发布目录生成 Full、Delta 和 Setup，解析安装包的二进制布局。": {
+    "en": "Trace the binary layout of Full, Delta and Setup artifacts.",
+    "ja": "Full、Delta、Setup の生成とバイナリ構造を確認します。"
+  },
+  "Windows 安装与卸载": {
+    "en": "Windows installation",
+    "ja": "Windows へのインストール"
+  },
+  "追踪 xdialog 自绘与回退、Setup 安装、快捷方式和卸载。": {
+    "en": "Follow Setup, xdialog fallback, shortcuts and removal.",
+    "ja": "Setup、xdialog の切り替え、ショートカット、削除を追います。"
+  },
+  "自动更新机制": {
+    "en": "Automatic updates",
+    "ja": "自動更新"
+  },
+  "从 SDK 选包到目录切换，定位更新失败的关键窗口。": {
+    "en": "Follow the SDK from package selection to directory replacement.",
+    "ja": "SDK の選択処理からフォルダー切り替えまでの障害点を調べます。"
+  },
+  "flup 架构设计": {
+    "en": "flup architecture",
+    "ja": "flup の設計"
+  },
+  "定义组件边界、包格式、签名清单与可信更新源。": {
+    "en": "Define component boundaries, packages, signed manifests and feeds.",
+    "ja": "コンポーネントの境界、署名付きマニフェストと更新元を定義します。"
+  },
+  "运行时与故障恢复": {
+    "en": "Runtime and recovery",
+    "ja": "実行と障害復旧"
+  },
+  "用双槽状态记录、进程交接与健康确认实现版本回退。": {
+    "en": "Use two records, process handoff and health checks for rollback.",
+    "ja": "2 つのスロット、プロセスの引き継ぎと動作確認で復旧します。"
+  },
+  "实验与验证": {
+    "en": "Experiments",
+    "ja": "実験と検証"
+  },
+  "复现真实打包、差分还原与 15 项恢复模型测试。": {
+    "en": "Reproduce packaging, patching and 15 recovery tests.",
+    "ja": "実際のパッケージ作成、差分復元、15 件の復旧テストを再現します。"
+  },
+  "Fluent 自绘实现": {
+    "en": "Fluent rendering",
+    "ja": "Fluent の描画"
+  },
+  "检查真实渲染帧，追踪尺寸计算、文本测量和 Direct2D 绘制。": {
+    "en": "Inspect native frames, layout, text metrics and Direct2D drawing.",
+    "ja": "実際の描画結果、レイアウト、文字計測と Direct2D を調べます。"
+  },
+  "安装器 UI 框架": {
+    "en": "Installer UI framework",
+    "ja": "インストーラー UI 設計"
+  },
+  "从输入与无障碍到页面状态机，设计可恢复的安装界面。": {
+    "en": "Connect input, accessibility and page state to a recoverable installer.",
+    "ja": "入力、アクセシビリティ、画面遷移を復旧可能な設計に結び付けます。"
+  },
+  "故障恢复模拟": {
+    "en": "Recovery simulator",
+    "ja": "復旧シミュレーター"
+  },
+  "Velopack 实现": {
+    "en": "Velopack internals",
+    "ja": "Velopack の実装"
+  },
+  "flup 设计": {
+    "en": "flup design",
+    "ja": "flup の設計"
+  },
+  "实验室": {
+    "en": "Lab",
+    "ja": "実験"
+  },
+  "实测": {
+    "en": "Tested",
+    "ja": "実測"
+  },
+  "打包": {
+    "en": "Package",
+    "ja": "パッケージ化"
+  },
+  "生成发布产物": {
+    "en": "Build release artifacts",
+    "ja": "配布物を作成"
+  },
+  "vpk 将应用文件封装为 Full，再把完整包嵌入 Setup.exe。存在旧版时，还可以生成差分包。": {
+    "en": "vpk wraps the app in a Full package and embeds it in Setup.exe. A previous version enables delta generation.",
+    "ja": "vpk はアプリを Full にまとめ、Setup.exe に埋め込みます。旧版があれば差分も作成できます。"
+  },
+  "发布": {
+    "en": "Publish",
+    "ja": "公開"
+  },
+  "构建更新索引": {
+    "en": "Build the feed",
+    "ja": "更新インデックスを生成"
+  },
+  "分发端用 releases.win.json 描述可下载的 Full 和 Delta，客户端根据渠道读取索引。": {
+    "en": "releases.win.json lists available Full and Delta packages. Clients read the index for their channel.",
+    "ja": "releases.win.json に Full と Delta を列挙し、クライアントがチャネル別に読み取ります。"
+  },
+  "安装": {
+    "en": "Install",
+    "ja": "インストール"
+  },
+  "显示进度并安装": {
+    "en": "Show progress and install",
+    "ja": "進捗表示とインストール"
+  },
+  "Windows 10/11 默认优先用 xdialog 自绘 Fluent 对话框，初始化或首帧失败时回退 Win32 TaskDialog。": {
+    "en": "Windows 10 and 11 prefer Fluent. If initialization or the first frame fails, xdialog falls back to Win32 TaskDialog.",
+    "ja": "Windows 10/11 は Fluent を優先し、初期化や初回描画に失敗すると Win32 TaskDialog に切り替えます。"
+  },
+  "启动": {
+    "en": "Launch",
+    "ja": "起動"
+  },
+  "解析本地安装状态": {
+    "en": "Read local state",
+    "ja": "インストール状態を取得"
+  },
+  "应用启动时 SDK 先处理快速钩子，再判断是否存在已下载、尚未应用的新版本。": {
+    "en": "The SDK runs fast hooks before checking for a downloaded update awaiting activation.",
+    "ja": "SDK は高速フックを処理してから、適用待ちの更新を確認します。"
+  },
+  "检查更新": {
+    "en": "Check",
+    "ja": "更新の確認"
+  },
+  "选择下载策略": {
+    "en": "Plan downloads",
+    "ja": "ダウンロード方法を選択"
+  },
+  "UpdateManager 比较已装版本、本地 Full 和远程目标，结合差分链长度及体积选择下载路径。": {
+    "en": "UpdateManager compares installed, cached and remote versions, then weighs delta count and size.",
+    "ja": "UpdateManager はインストール済み、キャッシュ、配布先の版を比較し、差分の数と容量を考慮します。"
+  },
+  "应用更新": {
+    "en": "Apply",
+    "ja": "適用"
+  },
+  "替换 current 目录": {
+    "en": "Replace current",
+    "ja": "current の置き換え"
+  },
+  "第二次改名失败时，预览版会尝试恢复旧目录。若恢复也失败，保留备份供修复。进程突然退出仍可能中断切换。": {
+    "en": "If the second rename fails, the preview tries to restore the old tree. A failed restore keeps the backup. Process termination can still interrupt the swap.",
+    "ja": "2 回目の名前変更が失敗すると、旧版を復元します。復元に失敗してもバックアップを残します。強制終了による中断は起こり得ます。"
+  },
+  "构建": {
+    "en": "Build",
+    "ja": "ビルド"
+  },
+  "创建签名清单": {
+    "en": "Sign a file manifest",
+    "ja": "署名付きマニフェストを作成"
+  },
+  "固定产品和目标架构，签署可执行文件并生成逐文件清单。独立 Full 与 Setup 复用相同载荷。": {
+    "en": "Fix the product and architecture, sign binaries and inventory files. Full and Setup share one payload.",
+    "ja": "製品とアーキテクチャを確定し、署名してファイル一覧を作ります。Full と Setup は同一の内容を使います。"
+  },
+  "发布可信更新源": {
+    "en": "Publish a trusted feed",
+    "ja": "信頼できる更新元を公開"
+  },
+  "先上传不可变对象，再切换签名 feed。客户端检查产品、架构、有效期和发布序号。": {
+    "en": "Upload immutable objects before switching the signed feed. Verify product, architecture, expiry and sequence.",
+    "ja": "変更しないオブジェクトを先に配置し、署名済みフィードを切り替えます。製品、アーキテクチャ、期限、連番を検証します。"
+  },
+  "验证": {
+    "en": "Verify",
+    "ja": "検証"
+  },
+  "验证候选文件树": {
+    "en": "Verify the candidate tree",
+    "ja": "候補のファイルを検証"
+  },
+  "先校验下载对象，再依据签名清单逐文件验证。版本 B 在独立目录中准备，不覆盖 A。": {
+    "en": "Check the download, then verify every file against the signed manifest. Prepare B separately from A.",
+    "ja": "ダウンロード後に署名済み一覧と各ファイルを照合し、A とは別の場所に B を準備します。"
+  },
+  "交接": {
+    "en": "Handoff",
+    "ja": "引き継ぎ"
+  },
+  "协调旧进程退出": {
+    "en": "Coordinate shutdown",
+    "ja": "旧版の終了を調整"
+  },
+  "维护进程持有独占锁，重新核对计划并等待旧版退出。遇到未保存工作时延期。": {
+    "en": "The worker locks the installation, checks the plan and waits for exit. Unsaved work defers the update.",
+    "ja": "排他ロックを取得し、計画を再確認して終了を待ちます。未保存の作業があれば延期します。"
+  },
+  "试运行": {
+    "en": "Trial",
+    "ja": "試行"
+  },
+  "记录 trial 并等待 Ready": {
+    "en": "Record trial and wait for Ready",
+    "ja": "trial を記録して Ready を待機"
+  },
+  "另一槽记录试运行版本 B 和回退点 A。新版尚未获得正式写入业务数据的许可。": {
+    "en": "The other slot records trial B and fallback A. B cannot write user data yet.",
+    "ja": "もう一方のスロットに試行版 B と復旧先 A を記録します。B はまだデータを書き込めません。"
+  },
+  "提交": {
+    "en": "Commit",
+    "ja": "確定"
+  },
+  "依据健康状态决定版本": {
+    "en": "Commit after health checks",
+    "ja": "動作確認後に確定"
+  },
+  "新版就绪并通过兼容检查后写入 stable。若提交前中断，Launcher 优先找回已验证的旧版。": {
+    "en": "Write stable after readiness and compatibility checks. Before commit, the launcher can recover the verified previous version.",
+    "ja": "準備と互換性を確認して stable を書き込みます。確定前に中断した場合は検証済みの旧版を優先します。"
+  },
+  "模拟故障": {
+    "en": "Simulate",
+    "ja": "障害を試す"
+  },
+  "查看详解": {
+    "en": "Details",
+    "ja": "詳細を見る"
+  },
+  "Windows 安装与更新架构": {
+    "en": "Windows installation and updates",
+    "ja": "Windows のインストールと更新"
+  },
+  "A 正常运行": {
+    "en": "A is running",
+    "ja": "A が稼働中"
+  },
+  "空": {
+    "en": "Empty",
+    "ja": "空"
+  },
+  "B 已封存，试用记录写到一半": {
+    "en": "B sealed, trial record partially written",
+    "ja": "B の準備完了、試行記録の書き込み中"
+  },
+  "写入中断": {
+    "en": "Partial write",
+    "ja": "書き込み中断"
+  },
+  "已写入试用记录，启动 B": {
+    "en": "Trial saved, starting B",
+    "ja": "試行記録を保存、B を起動"
+  },
+  "B 已发送 Ready，尚未提交": {
+    "en": "B sent Ready, commit pending",
+    "ja": "B が Ready を送信、確定待ち"
+  },
+  "提交 B 时记录只写了一半": {
+    "en": "Commit record partially written",
+    "ja": "確定記録の書き込み中"
+  },
+  "B 的提交记录已刷盘": {
+    "en": "Commit flushed to disk",
+    "ja": "確定記録をディスクに反映"
+  },
+  "正在同步快捷方式与卸载项": {
+    "en": "Syncing shortcuts and uninstall metadata",
+    "ja": "ショートカットと削除情報の同期中"
+  },
+  "记录损坏": {
+    "en": "Invalid record",
+    "ja": "記録が破損"
+  },
+  "两个状态槽都不可验证，禁止猜测可执行版本。": {
+    "en": "Neither slot is valid. Do not guess a version.",
+    "ja": "両スロットが無効です。起動対象を推測できません。"
+  },
+  "最高有效记录为 g3，稳定版 B 的文件完整。": {
+    "en": "The newest valid record is g3 and B is intact.",
+    "ja": "最新の有効な記録は g3 で、B は正常です。"
+  },
+  "没有可验证的已确认版本。保留现场并引导用户修复。": {
+    "en": "No confirmed version can be verified. Preserve the evidence and request repair.",
+    "ja": "確認済みの版を検証できません。状態を保存して修復を案内します。"
+  },
+  "新版文件损坏，根据 g3 的 previous 引用回退至 A。": {
+    "en": "B is damaged. Follow the previous reference in g3 to restore A.",
+    "ja": "B が破損したため、g3 の previous をたどって A に戻します。"
+  },
+  "试用记录 g2 中的 previous 指向 A。即使 B 已就绪，也必须等到稳定记录落盘才生效。": {
+    "en": "Trial g2 points back to A. Ready alone cannot commit B without a durable stable record.",
+    "ja": "g2 の previous は A を指します。Ready だけでは B は確定せず、stable の永続化が必要です。"
+  },
+  "旧版 A 仍由最后一份有效的稳定记录授权。": {
+    "en": "The last valid stable record still authorizes A.",
+    "ja": "最後の有効な stable 記録は A を許可しています。"
+  },
+  "恢复结果": {
+    "en": "Recovery",
+    "ja": "復旧結果"
+  },
+  "启动新版 B": {
+    "en": "Launch B",
+    "ja": "新版 B を起動"
+  },
+  "启动旧版 A": {
+    "en": "Launch A",
+    "ja": "旧版 A を起動"
+  },
+  "需要修复": {
+    "en": "Repair required",
+    "ja": "修復が必要"
+  },
+  "已复制": {
+    "en": "Copied",
+    "ja": "コピー済み"
+  },
+  "请按 Ctrl+C": {
+    "en": "Press Ctrl+C",
+    "ja": "Ctrl+C を押す"
+  },
+  "复制": {
+    "en": "Copy",
+    "ja": "コピー"
+  },
+  "无进度窗口 · NoopProgressReporter": {
+    "en": "No progress UI · NoopProgressReporter",
+    "ja": "進捗表示なし · NoopProgressReporter"
+  },
+  "静默进度直接返回空实现，不创建对话框。": {
+    "en": "Silent progress uses a no-op reporter and opens no window.",
+    "ja": "サイレント実行では進捗ウィンドウを作成しません。"
+  },
+  "SplashWindow · 独立窗口": {
+    "en": "Separate SplashWindow",
+    "ja": "専用の SplashWindow"
+  },
+  "启动图使用专用窗口。其他消息与进度框仍按各自入口决定后端。": {
+    "en": "A splash image uses its own window. Other dialogs follow their own routes.",
+    "ja": "起動画像には専用ウィンドウを使い、他のダイアログは個別に処理します。"
+  },
+  "WiX DLL 在 EarlyBootstrap 中调用 init_win32_direct，绕过自绘事件循环。": {
+    "en": "The WiX DLL calls init_win32_direct in EarlyBootstrap, bypassing the drawing event loop.",
+    "ja": "WiX DLL の EarlyBootstrap は init_win32_direct で独自描画ループを迂回します。"
+  },
+  "系统主版本低于 10，Auto 直接选择系统对话框，不尝试创建 Direct2D 表面。": {
+    "en": "Before Windows 10, Auto selects native dialogs without creating a Direct2D surface.",
+    "ja": "Windows 10 未満では Direct2D を初期化せずにシステムダイアログを選びます。"
+  },
+  "自绘窗口使用默认 HWND 渲染目标。正常情况下由硬件加速，无需独立的 DX11 功能级别检查。": {
+    "en": "The default HWND render target normally uses hardware acceleration. No separate DX11 feature-level check runs.",
+    "ja": "既定の HWND 描画先は通常ハードウェアを利用します。DX11 機能レベルの個別判定はありません。"
+  },
+  "Direct2D 默认目标可以使用软件渲染。只要窗口和首帧正常，仍显示 Fluent 对话框。": {
+    "en": "Direct2D also supports software rendering. Fluent stays active if the window and first frame succeed.",
+    "ja": "Direct2D はソフトウェア描画にも対応し、初回描画に成功すれば Fluent を使い続けます。"
+  },
+  "回退到 ": {
+    "en": "Fallback to ",
+    "ja": "切り替え先　 "
+  },
+  "自绘事件循环未能启动，改为安装系统对话框处理器。": {
+    "en": "The drawing event loop failed to start. Install the native dialog handler.",
+    "ja": "イベントループを開始できないため、システムのハンドラーを使用します。"
+  },
+  "请求和回调仍在，当前请求转交系统对话框。本会话后续新对话框也使用 Win32。": {
+    "en": "The request and callback survive. This request and subsequent dialogs in this session use Win32.",
+    "ja": "要求とコールバックを維持し、今回と以降の新規ダイアログを Win32 に切り替えます。"
+  },
+  "自绘失败 · 不自动回退": {
+    "en": "Drawing failed · no automatic fallback",
+    "ja": "描画失敗 · 自動切り替えなし"
+  },
+  "显式选择 Fluent 时 fallback 为 false，调用方需要处理不可用或显示失败的结果。": {
+    "en": "Explicit Fluent disables fallback. Callers must handle errors.",
+    "ja": "Fluent の明示指定では自動切り替えが無効です。エラー処理は呼び出し側が担当します。"
+  },
+  " 个匹配章节": {
+    "en": " matching sections",
+    "ja": " 件の一致"
+  },
+  "快速跳转": {
+    "en": "Jump to chapter",
+    "ja": "章に移動"
+  },
+  "没有找到相关内容，请尝试其他关键词。": {
+    "en": "No matches. Try another term.",
+    "ja": "該当項目がありません。別のキーワードをお試しください。"
+  },
+  "flup · Windows 安装与更新架构": {
+    "en": "flup · Windows installation and updates",
+    "ja": "flup · Windows のインストールと更新"
+  },
+  "文档导航": {
+    "en": "Handbook navigation",
+    "ja": "章のナビゲーション"
+  },
+  "Velopack 预览版": {
+    "en": "Velopack preview",
+    "ja": "Velopack プレビュー"
+  },
+  "返回概览": {
+    "en": "Back to overview",
+    "ja": "概要に戻る"
+  },
+  "切换章节导航": {
+    "en": "Toggle navigation",
+    "ja": "ナビゲーションの切り替え"
+  },
+  "flup 架构手册": {
+    "en": "flup handbook",
+    "ja": "flup 設計ガイド"
+  },
+  "搜索文档…": {
+    "en": "Search handbook…",
+    "ja": "ガイドを検索…"
+  },
+  "切换语言": {
+    "en": "Language",
+    "ja": "言語を変更"
+  },
+  "打印当前页面": {
+    "en": "Print current page",
+    "ja": "このページを印刷"
+  },
+  "Velopack GitHub 仓库": {
+    "en": "Velopack on GitHub",
+    "ja": "Velopack の GitHub"
+  },
+  "安装与更新架构": {
+    "en": "installation and updates",
+    "ja": "のインストールと更新"
+  },
+  "从 Velopack 到 flup，拆解打包、更新与 Fluent 安装界面。": {
+    "en": "Explore packaging, updates and Fluent installer UI in Velopack and flup.",
+    "ja": "Velopack と flup のパッケージ作成、更新、Fluent UI を解説します。"
+  },
+  "预览版 1.3.39-g8d2844f": {
+    "en": "Preview 1.3.39-g8d2844f",
+    "ja": "プレビュー 1.3.39-g8d2844f"
+  },
+  "48 张实测帧": {
+    "en": "48 captured frames",
+    "ja": "実測 48 フレーム"
+  },
+  "安装与更新流程": {
+    "en": "Installation and update flow",
+    "ja": "インストールと更新"
+  },
+  "flup 方案": {
+    "en": "flup design",
+    "ja": "flup 設計"
+  },
+  "章节导览": {
+    "en": "Chapters",
+    "ja": "章一覧"
+  },
+  "章节视图": {
+    "en": "Chapter view",
+    "ja": "章の表示形式"
+  },
+  "网格视图": {
+    "en": "Grid",
+    "ja": "グリッド"
+  },
+  "列表视图": {
+    "en": "List",
+    "ja": "リスト"
+  },
+  "在不同阶段中断更新，观察 Launcher 如何从两个状态槽选择版本。此处仅模拟状态选择，不会操作本机安装。": {
+    "en": "Interrupt an update at different points to see how the launcher selects a version. This model never touches installed apps.",
+    "ja": "更新を中断する時点を変えて、2 つのスロットからの選択を確認します。実際のアプリは変更しません。"
+  },
+  "中断时点": {
+    "en": "Interruption point",
+    "ja": "中断時点"
+  },
+  "重置": {
+    "en": "Reset",
+    "ja": "リセット"
+  },
+  "前一个阶段": {
+    "en": "Previous step",
+    "ja": "前の段階"
+  },
+  "中断时间": {
+    "en": "Interruption time",
+    "ja": "中断のタイミング"
+  },
+  "后一个阶段": {
+    "en": "Next step",
+    "ja": "次の段階"
+  },
+  "附加故障": {
+    "en": "Additional failures",
+    "ja": "追加の障害"
+  },
+  "旧版 A 损坏": {
+    "en": "A damaged",
+    "ja": "旧版 A が破損"
+  },
+  "新版 B 损坏": {
+    "en": "B damaged",
+    "ja": "新版 B が破損"
+  },
+  "两份记录损坏": {
+    "en": "Both records damaged",
+    "ja": "両記録が破損"
+  },
+  "双槽恢复算法 →": {
+    "en": "Recovery algorithm →",
+    "ja": "復旧アルゴリズム →"
+  },
+  "测试证据与限制 →": {
+    "en": "Test scope →",
+    "ja": "検証範囲 →"
+  },
+  "本页目录": {
+    "en": "On this page",
+    "ja": "このページの内容"
+  },
+  "全文搜索": {
+    "en": "Full-text search",
+    "ja": "全文検索"
+  },
+  "搜索标题、正文、代码或文件名…": {
+    "en": "Search headings, text, code or filenames…",
+    "ja": "見出し、本文、コード、ファイル名を検索…"
+  },
+  "搜索内容": {
+    "en": "Search",
+    "ja": "検索"
+  },
+  "关闭搜索": {
+    "en": "Close search",
+    "ja": "検索を閉じる"
+  },
+  "↑ ↓ 选择　 Enter 打开": {
+    "en": "↑ ↓ Select　 Enter Open",
+    "ja": "↑ ↓ 選択　 Enter 開く"
+  },
+  "图示放大查看": {
+    "en": "Enlarge diagram",
+    "ja": "図を拡大"
+  },
+  "关闭放大图": {
+    "en": "Close diagram",
+    "ja": "拡大表示を閉じる"
+  },
+  "回到顶部": {
+    "en": "Back to top",
+    "ja": "先頭に戻る"
+  },
+  "Fluent 离屏实测": {
+    "en": "Fluent frame inspector",
+    "ja": "Fluent 描画結果"
+  },
+  "窗口状态": {
+    "en": "Window state",
+    "ja": "ウィンドウの状態"
+  },
+  "初始焦点": {
+    "en": "Initial focus",
+    "ja": "初期フォーカス"
+  },
+  "按下 Tab": {
+    "en": "After Tab",
+    "ja": "Tab 操作後"
+  },
+  "鼠标悬停": {
+    "en": "Hover",
+    "ja": "ホバー"
+  },
+  "鼠标按下": {
+    "en": "Pressed",
+    "ja": "押下中"
+  },
+  "进度 64%": {
+    "en": "64% complete",
+    "ja": "進捗 64%"
+  },
+  "不确定进度": {
+    "en": "Indeterminate",
+    "ja": "不確定"
+  },
+  "显示缩放": {
+    "en": "Display scale (%)",
+    "ja": "表示倍率（%）"
+  },
+  "安装器对话框实测帧": {
+    "en": "Captured installer dialog",
+    "ja": "インストール画面の描画結果"
+  },
+  "查看 AccessKit 无障碍树": {
+    "en": "Inspect the AccessKit tree",
+    "ja": "AccessKit ツリーを確認"
+  },
+  "图片由 xdialog 4.1.2 在 Windows 上生成。按钮坐标为逻辑像素，无障碍树为物理像素。切换页面语言可对比各语种的布局。": {
+    "en": "Rendered on Windows with xdialog 4.1.2. Button coordinates use logical pixels. The accessibility tree uses physical pixels. Change language to compare layouts.",
+    "ja": "Windows 上で xdialog 4.1.2 を使って描画しました。ボタン座標は論理ピクセル、ツリーは物理ピクセルです。言語を変えて比較できます。"
+  },
+  "对话框后端模拟": {
+    "en": "Dialog backend simulator",
+    "ja": "ダイアログの描画方式"
+  },
+  "恢复默认": {
+    "en": "Restore defaults",
+    "ja": "既定に戻す"
+  },
+  "调用入口": {
+    "en": "Entry point",
+    "ja": "呼び出し元"
+  },
+  "显式 Fluent": {
+    "en": "Explicit Fluent",
+    "ja": "Fluent を明示"
+  },
+  "静默进度": {
+    "en": "Silent progress",
+    "ja": "サイレント実行"
+  },
+  "Setup · 带图启动页": {
+    "en": "Setup with splash image",
+    "ja": "起動画像付き Setup"
+  },
+  "Windows 版本": {
+    "en": "Windows version",
+    "ja": "Windows バージョン"
+  },
+  "图形环境": {
+    "en": "Graphics environment",
+    "ja": "グラフィックス環境"
+  },
+  "硬件渲染可用": {
+    "en": "Hardware available",
+    "ja": "ハードウェア描画可能"
+  },
+  "仅软件渲染可用": {
+    "en": "Software only",
+    "ja": "ソフトウェア描画のみ"
+  },
+  "事件循环不可用": {
+    "en": "Event loop unavailable",
+    "ja": "イベントループ利用不可"
+  },
+  "渲染目标创建失败": {
+    "en": "Target creation failed",
+    "ja": "描画先の作成失敗"
+  },
+  "首帧重试后仍失败": {
+    "en": "First frame retry failed",
+    "ja": "初回描画の再試行失敗"
+  },
+  "单次启动的路由推演，未检测本机显卡。切换选项相当于新开会话。": {
+    "en": "Each change simulates a new session. No GPU detection runs in this page.",
+    "ja": "設定ごとに新しいセッションを模擬します。実機の GPU は検出しません。"
+  },
+  "放大图示": {
+    "en": "Enlarge",
+    "ja": "図を拡大"
+  }
+}

@@ -1,0 +1,25 @@
+<div id="dialogDemo" class="box">
+  <div class="sectionHead"><strong>对话框后端模拟</strong><button id="demoReset">恢复默认</button></div>
+  <div class="choices">
+    <label>调用入口<select id="entry">
+      <option value="auto">Setup / Update · Auto</option>
+      <option value="msi">MSI · EarlyBootstrap</option>
+      <option value="fluent">显式 Fluent</option>
+      <option value="silent">静默进度</option>
+      <option value="image">Setup · 带图启动页</option>
+    </select></label>
+    <label>Windows 版本<select id="platform">
+      <option value="new">Windows 10 / 11</option>
+      <option value="old">Windows 7 SP1 / 8.1</option>
+    </select></label>
+    <label>图形环境<select id="render">
+      <option value="gpu">硬件渲染可用</option>
+      <option value="cpu">仅软件渲染可用</option>
+      <option value="loop">事件循环不可用</option>
+      <option value="device">渲染目标创建失败</option>
+      <option value="first">首帧重试后仍失败</option>
+    </select></label>
+  </div>
+  <div id="routing" aria-live="polite"><strong></strong><p></p></div>
+  <small>单次启动的路由推演，未检测本机显卡。切换选项相当于新开会话。</small>
+</div>
