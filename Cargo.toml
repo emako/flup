@@ -1,0 +1,33 @@
+[workspace]
+members = ["windows"]
+default-members = [".", "windows"]
+exclude = ["lab/fluent"]
+resolver = "3"
+
+[profile.release]
+strip = true
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+
+[package]
+name = "flup-core"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+base64 = "0.22"
+cms = "0.2.3"
+const-oid = { version = "0.9", features = ["db"] }
+der = "0.7"
+hex = "0.4"
+ring = "0.17"
+semver = { version = "1", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+time = { version = "0.3", features = ["parsing"] }
+unicode-normalization = "0.1"
+uuid = { version = "1", features = ["serde"] }

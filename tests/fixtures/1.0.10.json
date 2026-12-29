@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "kind": "flup-manifest",
+  "publisherId": "acme",
+  "productId": "probe",
+  "version": "1.0.10",
+  "arch": "x64",
+  "channel": "stable",
+  "minWindowsBuild": 19045,
+  "minLauncherAbi": 1,
+  "engineAbi": 1,
+  "entry": "app/Probe.exe",
+  "health": "ipc-v1",
+  "dataRead": [
+    3,
+    4
+  ],
+  "dataWrite": 3,
+  "shell": {
+    "title": "Probe",
+    "startMenu": true,
+    "desktop": false
+  },
+  "files": [
+    {
+      "path": "app/Probe.exe",
+      "size": 6,
+      "sha256": "aeff856af84f6fd019532674cd9e77aaa9865ccff9f4a412c408323a66753168"
+    },
+    {
+      "path": "app/测试.txt",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "engine/Worker.exe",
+      "size": 1,
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+    }
+  ]
+}

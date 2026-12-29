@@ -1,4 +1,12 @@
-# flup · Windows 安装与更新架构研究
+# flup · Windows 安装与更新
+
+flup 为当前用户生成单文件 Windows 安装程序，支持离线安装、签名更新、试启动失败回退和卸载。安装端使用原生 Rust，应用通过 [.NET SDK](sdk/Flup/README.md) 确认就绪。当前为开发版。
+
+**[构建、接入与发布指南](windows/README.md)** · [打包配置](samples/probe.toml) · [示例应用](samples/Probe/Program.cs) · [端到端测试](tools/smoke.ps1)
+
+在 Windows x64 开发者 PowerShell 中运行 `./tools/demo.ps1`，然后打开 `target/demo/v1/probe-Setup.exe`。它会安装示例，首次运行时可更新到 1.0.2。保留 `target/demo/updates` 供本地更新使用。示例没有 Authenticode 签名，私钥只供本机测试。
+
+## 架构研究
 
 [打开深色交互手册](index.html)（本地双击 index.html）。右上角切换简体中文、繁體中文、日本語、English，按 Ctrl+K 搜索当前语言。在第 07 章切换六种对话框状态和两档缩放，比较四种语言共 48 张 Windows 离屏实测帧。手册可单文件离线使用，访问外部源码链接需要联网。
 
@@ -6,7 +14,7 @@
 
 修改文档后，在 `tools/handbook` 下执行 `npm install` 和 `npm run build` 重新生成。生成器默认使用本机 Chrome，可以通过 `CHROME_PATH` 指定 Chromium 内核浏览器。手册内嵌 [Fluent System Icons](https://github.com/microsoft/fluentui-system-icons) 及其 [MIT 声明](tools/handbook/fluent-icons.LICENSE)。
 
-目标是从 Velopack 的代码和实物包里找出可复用的工程决策，再为 Windows 桌面程序设计一条能恢复、能验证的安装与更新路径。仓库包含源码研究、设计草案和可复现实验。产品安装器仍待实现。
+手册保留初期研究、设计草案和可复现实验。当前实现与草案的差异见[运行说明](windows/README.md)。
 
 **先读结论。** 建议保留 Velopack 的单文件离线安装、外置维护进程、应用 SDK 和静态更新源。flup 的第一版采用稳定 Launcher、不可变版本目录、两份交替写入的启动记录，以及应用就绪后才提交的更新协议。先交付签名 Full 和可靠回退，差分随后按实测收益加入。
 
@@ -24,6 +32,23 @@
 | 如何把线程、帧调度、键鼠、无障碍与安装状态机接起来 | [08 · 安装器 UI 框架](docs/08-framework.md) |
 
 如果准备开始编码，先看 04 的身份、目录和 Full，再看 05 的双槽表和 M0–M2 验收。需要对照上游时从 01–03 的行号链接进入相应调用点。
+
+## 核心库和 Windows 测试
+
+在仓库根目录使用 Rust 2024 edition 工具链。Windows x64 需要 MSVC 和 Windows SDK。
+
+```powershell
+cargo test --locked --workspace --release
+cargo clippy --locked --workspace --release --all-targets -- -D warnings
+./tools/smoke.ps1
+```
+
+- [format](src/format.rs) 检查清单、Windows 路径、文件集合和 96 字节 Setup 定位头。Windows 包还会检查 [PE 节和架构](windows/src/pe.rs) 及 [ZIP 条目](windows/src/archive.rs)。
+- [trust](src/trust.rs) 按发布者、产品和渠道绑定本地公钥。清单与 feed 分别使用预置的 PKCS#1 DER 公钥。当前仅支持单签名、无属性、分离式 CMS，使用 RSA PKCS#1 v1.5 和 SHA-256。正式模式另调用 [WinVerifyTrust](windows/src/platform.rs) 核对 PE 签名及证书摘要。
+- [planner](src/planner.rs) 检查发布序号和过期时间，从已验签的 feed 选择 Full，校验候选清单与回退数据兼容性。调用方负责持久化序号和摘要，再传给 `plan`。
+- [state](src/state.rs) 根据两槽原始字节和外部校验结果决定启动、回退、等待、卸载或修复。信封依次为 `FLUPSTA1`、小端 u32 正文长度、正文 SHA-256 和 UTF-8 JSON。回退记录须由维护进程持锁写入、刷盘、回读后才能启动。
+
+[签名更新测试](tests/update.rs) 使用 .NET SignedCms 生成的[固定样本](tests/fixtures)，保留原始清单字节、签名和测试公钥。样本中的文件和 Full 元数据用于验证选择逻辑，不能安装。[恢复测试](tests/recovery.rs) 逐字节截断试用和提交记录，另可运行 `python lab/recovery_test.py` 复核子进程中断模型。
 
 ## 对架构影响最大的五个发现
 

@@ -1,0 +1,6 @@
+/target/
+**/bin/Debug/
+**/bin/Release/
+**/obj/
+*.pk8
+*.pfx

@@ -1,0 +1,17 @@
+publisherId = "flup-demo"
+productId = "probe"
+instance = "main"
+title = "flup · Probe"
+channel = "stable"
+entry = "Probe.exe"
+manifestKey = "../target/demo/keys/manifest.pk8"
+feedKey = "../target/demo/keys/feed.pk8"
+source = "../target/demo/updates"
+sequence = 1
+expiresUtc = "2035-01-01T00:00:00Z"
+minWindowsBuild = 19045
+dataRead = [1]
+dataWrite = 1
+startMenu = true
+desktop = false
+rolloutBasisPoints = 10000
